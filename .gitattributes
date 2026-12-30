@@ -1,0 +1,5 @@
+# Patch files are checked by SHA-256: Git must not change their line endings
+patches/** -text
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
