@@ -1,0 +1,18 @@
+# Never commit images, ColorOS files, keys or logs
+*.img
+*.img.*
+*.xz
+*.apex
+*.apk
+*.jar
+*.so
+*.dex
+*.pk8
+*.pem
+adb_keys
+adbkey*
+logs/
+backup/
+output/
+extra/
+__pycache__/
