@@ -1,0 +1,75 @@
+# S10e port: optional debug logging to /data/s10e-logs (readable from TWRP). OFF by default since
+# patched10 - the logs can contain account names, notification text and URLs.
+#   on:  adb shell setprop persist.s10e.debuglog 1   (starts now and on every boot)
+#   off: adb shell setprop persist.s10e.debuglog 0   (stops and deletes the logs)
+# Any leftover logs are deleted after boot unless logging is on.
+# Android 16 init refuses services without an SELinux domain, so give them one explicitly.
+on property:persist.s10e.debuglog=1
+    start s10e_log
+
+on property:persist.s10e.debuglog=0
+    stop s10e_log
+    start s10e_log_off
+
+on property:sys.boot_completed=1
+    start s10e_log_off
+
+service s10e_log /system/bin/sh /system/etc/s10e-log.sh
+    user root
+    group root log system shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+service s10e_log_off /system/bin/sh /system/etc/s10e-log.sh off
+    user root
+    group root
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+# S10e port: the Samsung 4.14 kernel has RT group scheduling, and every cpu cgroup Android 16
+# creates gets rt_runtime_us=0, so any SCHED_FIFO/RR request fails with EPERM (system_server's
+# OplusUserAwareManager dies on it). -1 disables the RT bandwidth check (and RT throttling).
+on early-init
+    write /proc/sys/kernel/sched_rt_runtime_us -1
+
+on post-fs
+    write /proc/sys/kernel/sched_rt_runtime_us -1
+
+# S10e port: no setup wizard in this image -> mark the device as set up (nav bar + gestures need it).
+on property:sys.boot_completed=1
+    start s10e_provision
+
+service s10e_provision /system/bin/sh /system/etc/s10e-provision.sh
+    user root
+    group root system shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+# S10e port: performance (boot-fixes.txt section 10).
+# Samsung's HyPer HAL (CPU/GPU/DDR boosts) refused the touch and app-launch hints that ColorOS
+# sends through Samsung's power HAL ("Hint is not permitted"). The /system copies of its configs
+# allow-list the power HAL and give both hints a 572 MHz GPU floor (the GPU was the bottleneck).
+# Bound after init.rc's enter_default_mount_ns; HyPer (class hal) starts later, on boot.
+on post-fs-data
+    mount none /system/etc/s10e/hyper/config_hyper_permission.json /vendor/etc/hyper/config_hyper_permission.json bind
+    mount none /system/etc/s10e/hyper/config_vendor.json /vendor/etc/hyper/config_vendor.json bind
+    # HyPer runs as system and writes the GPU frequency floor/ceiling here (root-owned by default)
+    chown system system /sys/kernel/gpu/gpu_min_clock
+    chown system system /sys/kernel/gpu/gpu_max_clock
+    # S10e port: security (boot-fixes.txt section 11). ColorOS's adbd switches USB-debugging
+    # authorisation off on any bootloader-unlocked phone; this copy keeps the AOSP rule, so
+    # ro.adb.secure=1 applies (keys: /adb_keys + "Always allow" ones in /data/misc/adb).
+    # APEXes are active by now (init.rc waits for apexd.status=activated); adbd starts on boot.
+    mount none /system/etc/s10e/adbd /apex/com.android.adbd/bin/adbd bind
+    # S10e port: Wi-Fi (boot-fixes.txt section 12). Oplus code in service-wifi.jar loops over link-layer
+    # radioStats without a null check; Samsung's Android 12 Wi-Fi HAL sends none -> system_server died
+    # after the first scan. Patched copy (work\wifi\patch_wifi.py) over the com.android.wifi APEX copy.
+    mount none /system/etc/s10e/service-wifi.jar /apex/com.android.wifi/javalib/service-wifi.jar bind
+
+# Mali "interactive" DVFS: jump to 433 MHz (stock: 260) once the GPU is 60% (stock: 94%) busy.
+on property:sys.boot_completed=1
+    write /sys/devices/platform/18500000.mali/highspeed_clock 433000
+    write /sys/devices/platform/18500000.mali/highspeed_load 60

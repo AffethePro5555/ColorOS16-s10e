@@ -1,0 +1,96 @@
+# ColorOS 16.0.4 (CN, Mystic GSI) debloat list for Galaxy S10e (SM-G970F)
+# Format: <path inside image> | <reason>
+# Your original system.img is untouched; anything here can be restored from it.
+# Lines starting with # are ignored. Animations, SystemUI, Launcher, keyguard clocks,
+# gestures, UXDesign, boot animation, live/video wallpapers are all KEPT.
+
+## --- Chinese app store / accounts / cloud (HeyTap) ---
+my_stock/priv-app/KeKeMarket | com.heytap.market - OPPO app store (CN)
+my_stock/priv-app/KeKeAppDetail | com.oplus.appdetail - app store detail pages
+my_stock/del-app/KeKeThemeSpace | com.heytap.themestore - theme store UI (theme ENGINE com.oplus.themestore kept)
+my_stock/priv-app/KeKeUserCenterAccount | com.oplus.account - HeyTap/OPPO account (CN)
+my_stock/app/MSPService | com.heytap.htms - HeyTap mobile services
+my_stock/app/MCS | com.heytap.mcs - HeyTap push messaging
+my_stock/app/CloudService | com.heytap.cloud - HeyTap cloud backup
+my_stock/priv-app/MyDevices | com.heytap.mydevices - OPPO device ecosystem
+my_stock/priv-app/AccessoryFramework | com.heytap.accessory - OPPO earbuds/pencil pairing
+my_stock/del-app/OPCommunity | com.oneplus.bbs - OnePlus forum app
+my_stock/priv-app/ContentPortal | com.oplus.contentportal - CN content feeds
+my_stock/app/ADS | com.opos.ads - ad service
+my_stock/priv-app/DCS | com.oplus.statistics.rom - telemetry/statistics upload
+
+## --- Breeno AI / assistant (CN cloud services) ---
+my_stock/app/AIMemory | com.oplus.aimemory - AI memory (CN LLM)
+my_stock/app/AIWriter | com.oplus.aiwriter - AI writing (CN LLM)
+my_stock/app/AIWidgets | com.oplus.aiwidgets - AI widgets
+my_stock/app/AssistantScreen | com.coloros.assistantscreen - Breeno -1 screen (CN cards)
+my_stock/app/ColorDirectService | com.coloros.colordirectservice - Breeno screen recognition
+my_stock/priv-app/SceneService | com.coloros.sceneservice - Breeno smart scenes
+my_stock/app/OVoiceManagerSkillService | com.oplus.ovoicemanager - Breeno voice skills
+my_product/priv-app/OVoiceManagerService | com.oplus.ovoicemanager.wakeup - Breeno voice wakeup
+my_product/priv-app/AICallAssistant | com.oplus.aicall - AI call assistant (CN)
+my_stock/del-app/Shortcuts | com.coloros.shortcuts - Breeno shortcuts
+my_stock/priv-app/TravelEngine | com.oplus.travelengine - CN travel cards
+
+## --- Games ---
+my_stock/priv-app/OplusGames | com.oplus.games - Game assistant/space
+my_stock/del-app/Gamecenter | com.nearme.gamecenter - CN game store
+system/system_ext/app/CloudAccService | com.oplus.acc.gac - cloud game acceleration
+
+## --- CN-only apps & carrier stuff ---
+my_product/priv-app/NewCallSdk | com.newcall - China carrier 5G "New Calling" SDK
+my_stock/del-app/Music | com.heytap.music - CN music service
+my_stock/del-app/FamilyGuard | com.coloros.familyguard - CN family guard
+my_stock/del-app/Calendar | com.coloros.calendar - CN calendar (install Google Calendar from Play)
+my_stock/del-app/Tips | com.oplus.tips - tips app
+my_stock/del-app/RiderMode | com.oplus.riderMode - CN delivery-rider mode
+my_stock/del-app/OppoCompass2 | com.coloros.compass2 - compass
+my_stock/priv-app/NumberRecognition | com.ted.number - CN caller ID database
+my_stock/app/PhoneNOAreaInquireProvider | com.oplus.phonenoareainquire - CN phone number region lookup
+my_stock/priv-app/CTAutoRegist | com.oppo.ctautoregist - China Telecom auto-registration
+my_stock/app/RegService | com.coloros.regservice - CN device registration
+my_stock/app/MapComFrame | com.coloros.mapcom.frame - CN map SDK framework
+my_stock/app/CarLink | com.heytap.opluscarlink - CN car link
+my_stock/app/DigitalKeyFramework | com.oplus.cardigitalkey - car digital key
+my_stock/app/OWork | com.oplus.owork - OPPO office integration
+my_stock/app/BeaconLink | com.oplus.beaconlink - beacon link
+my_stock/app/ShareScreen | com.coloros.sharescreen - OPPO PC/Pad screen sharing
+my_stock/priv-app/CodeBook | com.coloros.codebook - OPPO password manager (Google autofill available)
+my_stock/priv-app/PhoneManager | com.coloros.phonemanager - Phone Manager cleaner/virus scan (CN)
+my_stock/app/Pictorial | com.heytap.pictorial - lock screen magazine (CN content)
+my_stock/opex/Omoji.opex | Omoji avatar stickers package
+system/system_ext/app/EidService | com.oplus.eid - CN electronic ID
+system/system_ext/app/Fido2ClientCN | com.fido.fido2client - CN FIDO
+system/system_ext/app/FidoAsm | com.fido.asm - CN FIDO
+system/system_ext/app/UAFClient | com.fido.uafclient - CN FIDO
+system/system_ext/app/SoterService | com.tencent.soter.soterserver - WeChat biometric (CN)
+system/system_ext/app/RsmcSatelliteAuth | com.oplus.rsmcsatellite - CN satellite messaging
+system/system_ext/app/TTSatelliteAuth | com.oplus.ttsatellite - CN Tiantong satellite
+my_product/priv-app/AndroidAutoStubCN | com.google.android.projection.gearhead - CN Android Auto stub
+
+## --- Hardware the S10e does not have ---
+my_product/priv-app/RemoteControl | com.oplus.remotecontrol - IR blaster remote (no IR on S10e)
+my_product/res/audio/haptic_ringtone | 5x duplicate ringtone sets tuned for OPPO vibration motors (normal sounds kept)
+
+## --- OTA / engineering (useless on a port) ---
+system/system_ext/app/OTA | com.oplus.ota - OPPO OTA updater
+system/system_ext/app/SystemAppUpdateService | com.oplus.sau - OPPO system-app OTA
+system/system_ext/app/SAUHelper | com.oplus.sauhelper - OPPO system-app OTA helper
+system/system_ext/app/OplusCommercialEngineerMode | com.oplus.engineermode - factory test mode
+system/system_ext/app/OplusEngineerNetwork | com.oplus.engineernetwork - factory network test
+system/system_ext/app/NfcEngineerTest | com.oplus.nfcengineertest - factory NFC test
+
+## --- Accessibility extras (TalkBack etc.) ---
+my_product/app/talkback | com.google.android.marvin.talkback - TalkBack screen reader
+my_product/app/SwitchAccess | com.google.android.accessibility.switchaccess - switch access
+my_stock/app/ColorAccessibilityAssistant | com.coloros.accessibilityassistant - accessibility assistant
+my_stock/app/TTSAccessibilityEngine | com.oplus.ttsaccessibilityengine - CN text-to-speech (Google TTS from Play)
+
+## --- VNDK copies for other Android versions (vendor is VNDK 31; v31 KEPT) ---
+system/apex/com.android.vndk.v30.apex | VNDK for Android 11 vendors
+system/apex/com.android.vndk.v32.apex | VNDK for Android 12L vendors
+system/apex/com.android.vndk.v33.apex | VNDK for Android 13 vendors
+system/apex/com.android.vndk.v34.apex | VNDK for Android 14 vendors
+
+## --- Static wallpaper groups (groups WITH video/animated wallpapers are kept automatically) ---
+WALLPAPER_GROUPS_WITHOUT_VIDEO | handled by script: my_product/decouping_wallpaper/common/wallpaper_group/<group> with no .mp4

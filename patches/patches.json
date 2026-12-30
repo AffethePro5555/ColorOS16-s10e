@@ -1,0 +1,522 @@
+{
+ "original_image": "ColorOS 16.0.4 (PLZ110) GSI port by MysticTech",
+ "original_sha256": "7e2f99f115e56c1673e01a3017dba252f6e7a861ced63f794e58b61e975f2f29",
+ "release_sha256": "866066dfb2d1f16be809f03fa9712159a2c7953265163c8679daac7d0b11f051",
+ "patches": [
+  {
+   "path": "/system/bin/init",
+   "type": "bytes",
+   "why": "Never request SELinux enforcing mode. Has no effect on the stock Samsung kernel, which forces it anyway.",
+   "sha256_before": "b73a5a8dd5c576dc9bfaadd4f9e43a74a9e281228eea9bacc4d6c914eaaa44e7",
+   "sha256_after": "ae9019f4e5ca17ac5837caa43da672c1de81d1243743981bf53492c4d5e2556d",
+   "edits": [
+    [
+     1688916,
+     "16"
+    ]
+   ]
+  },
+  {
+   "path": "/system/framework/services.jar",
+   "type": "bytes",
+   "why": "Brightness through the Samsung lights HAL with a measured nits curve; no endless wait for a missing face HAL.",
+   "sha256_before": "e2b3e254ab447b031206f3aab3b24e2280fba78a922261f8d4db9db3503d093a",
+   "sha256_after": "f6894faf8160b53e0373eae319f43266fc015e309debe5b778368bfd33629cb2",
+   "edits": [
+    [
+     6841,
+     "59312270"
+    ],
+    [
+     6876,
+     "67b80a000b484ee6563eb481586df0c89129d10e4bca0179"
+    ],
+    [
+     5665362,
+     "1100000000"
+    ],
+    [
+     11830226,
+     "98bae578"
+    ],
+    [
+     11830264,
+     "5fa94235cd6c381d44ed7bc29416be0d2b2ecd3cbcfea290"
+    ],
+    [
+     13968914,
+     "c0"
+    ],
+    [
+     13969052,
+     "11"
+    ],
+    [
+     13969222,
+     "f0"
+    ],
+    [
+     13981387,
+     "01"
+    ],
+    [
+     15056804,
+     "89a0712050ef10000b008c001501e441c8101501e7c1c6101501ee3ec8a11502ec41c621712058efa1000a01712054ef10000a0087001301ff003710030001103b000300120000"
+    ],
+    [
+     15057652,
+     "2900"
+    ],
+    [
+     39864467,
+     "59312270"
+    ],
+    [
+     39864524,
+     "98bae578"
+    ]
+   ]
+  },
+  {
+   "path": "/system/framework/oplus-services.jar",
+   "type": "bytes",
+   "why": "Indoor/outdoor detection no longer crashes on Samsung GPS data (\"32*7B\").",
+   "sha256_before": "8ef814724446f54b2d172dfaffb0ec43cf4b56c81fe29277d11d18f875ea99d8",
+   "sha256_after": "61d2792a1d9ebb84bab0f392e235ead520b70ee994f96970018d40c29154ed53",
+   "edits": [
+    [
+     14,
+     "756f906a"
+    ],
+    [
+     52,
+     "9a74c8bc98c514ce187640314d63cf2b9f510d12761c96d5"
+    ],
+    [
+     4523424,
+     "1260230030231100"
+    ],
+    [
+     25696782,
+     "756f906a"
+    ]
+   ]
+  },
+  {
+   "path": "/system/lib/libmeminfo.so",
+   "type": "bytes",
+   "why": "Skip per-process GPU memory maps that do not exist on kernel 4.14 (system_server abort).",
+   "sha256_before": "3a73e41a5ee8d2e03f84a94a01ead5e3e570dfc2a6c02dea35e44c2e712a693d",
+   "sha256_after": "02d4d9963caacd4b43dba0f2af238cb25ededad0b157052b7e926759cf3348bf",
+   "edits": [
+    [
+     46612,
+     "00207047"
+    ],
+    [
+     48164,
+     "00207047"
+    ]
+   ]
+  },
+  {
+   "path": "/system/lib64/libmeminfo.so",
+   "type": "bytes",
+   "why": "Same as the 32-bit library.",
+   "sha256_before": "bbd093989bf39836a3539c7d4704f17cec5203ab06d99ca1b4e7aad806b216e6",
+   "sha256_after": "c4cb1e614b3173e28fbbd93711b958b086dda3fb64595f253577b12cb21c07df",
+   "edits": [
+    [
+     69788,
+     "00008052c0035fd6"
+    ],
+    [
+     72612,
+     "00008052c0035fd6"
+    ]
+   ]
+  },
+  {
+   "path": "/system/lib64/libaudiohal.so",
+   "type": "bytes",
+   "why": "Look for audio HAL 5.0 (Samsung) instead of 6.0.",
+   "sha256_before": "b1d74f44bf4e8a060c653cbc35a392c79b87eb404fd0b295ff7171ab77a56dbd",
+   "sha256_after": "951e2b63ececeb5721499fc760be2814df84b1603a71b3eb7a5903cc0c9c3d68",
+   "edits": [
+    [
+     5692,
+     "05"
+    ]
+   ]
+  },
+  {
+   "path": "/system/lib64/libgpuwork.so",
+   "type": "bytes",
+   "why": "Skip GPU work tracking, which needs a newer kernel (gpuservice abort).",
+   "sha256_before": "55fccb9430b14446592ccf9e6d467ec71ff0dabea9601b142737e23be98a383d",
+   "sha256_after": "610f9650a88a7c56a962ed55619bfe70d06477628e87b61ab8a51740b5f3f9fb",
+   "edits": [
+    [
+     16752,
+     "c0035fd6"
+    ]
+   ]
+  },
+  {
+   "path": "/system/system_ext/lib/lib_inputflingerEx.so",
+   "type": "bytes",
+   "why": "Power key: skip a 5 second wait for a missing OPLUS service.",
+   "sha256_before": "af714e14dc17e3b716bbee1eff6779f0cee7339dc1848abc4afdce10e875ab49",
+   "sha256_after": "cb1c7a693681f7216e371f4a56871291ca0fba1af77d8cf3315426db8dc0aba2",
+   "edits": [
+    [
+     8696,
+     "704700bf"
+    ]
+   ]
+  },
+  {
+   "path": "/system/system_ext/lib64/lib_inputflingerEx.so",
+   "type": "bytes",
+   "why": "Same as the 32-bit library.",
+   "sha256_before": "21b962ee2302c17639f3dbddf77876c644fea74ab099302046e8fc669cba3486",
+   "sha256_after": "28b0f1ce04b5b7c7c612541d5a89f666c0f0b6611e25b87fdddb92fd81d77ebe",
+   "edits": [
+    [
+     16660,
+     "5f2403d5c0035fd6"
+    ]
+   ]
+  },
+  {
+   "path": "/system/build.prop",
+   "type": "lines",
+   "why": "No root ADB, ADB not forced on, English as the default language.",
+   "sha256_before": "f881561fd781a5e426bff5a0b0037dc4749de888646a803f8fcbcb2b207d13be",
+   "sha256_after": "3f4019789a303ce1a21b9f95b8e403071f4fc5068a0d60c47451728edb9da21a",
+   "hunks": [
+    [
+     220,
+     221,
+     [
+      "ro.secure=1"
+     ]
+    ],
+    [
+     222,
+     223,
+     [
+      "ro.adb.secure=1"
+     ]
+    ],
+    [
+     224,
+     225,
+     [
+      "ro.debuggable=0"
+     ]
+    ],
+    [
+     301,
+     306,
+     [
+      "# S10e public build: USB debugging not forced on, no root adb (boot-fixes.txt section 13)",
+      "persist.sys.usb.config=mtp",
+      "ro.adb.secure=1",
+      "ro.secure=1",
+      "ro.debuggable=0"
+     ]
+    ],
+    [
+     401,
+     402,
+     [
+      "ro.product.locale=en-US"
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "/my_product/build.prop",
+   "type": "lines",
+   "why": "English as the default language.",
+   "sha256_before": "121db6ac54d094b66f1e457ac7f8625fb80f7e1683753461fabfb5f79392ec84",
+   "sha256_after": "48e9152cb3ef0e6f179c1c2793a63a0278a56c6bd363528f906dbab2db7f28a0",
+   "hunks": [
+    [
+     66,
+     67,
+     [
+      "ro.product.locale=en-US"
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "/system/etc/init/mystic.rc",
+   "type": "lines",
+   "why": "Do not start an endless log copy in /data.",
+   "sha256_before": "37c5e88ad05f7b7ab67466088bee24b893c85d23b4ec4bf5c1ddb33c9758057d",
+   "sha256_after": "907ae80cf3912e3832f8ba453c6ab220dc9b361943c10174626115cdda90650a",
+   "hunks": [
+    [
+     5,
+     6,
+     [
+      "    # S10e port: not started - an unbounded logcat copy (190+ MB within hours);",
+      "    # s10e_log (zz-s10e-port.rc) keeps a rotating one in /data/s10e-logs.",
+      "    # start boot_lc_main"
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "/system/etc/init/odsign.rc",
+   "type": "lines",
+   "why": "Run s10e-odsign.sh instead of odsign, which cannot work with the Samsung vendor software.",
+   "sha256_before": "2a7ef75ab7843ce81e8bc3da09dddd627f29f80a529ccb3af4896d2a40e4a156",
+   "sha256_after": "f928d90e5b79d62f8300364816a5a3be9b2739bc22652643e82390735d0f17c1",
+   "hunks": [
+    [
+     0,
+     1,
+     [
+      "# S10e port: odsign replaced by /system/etc/s10e-odsign.sh (runs odrefresh, never wipes ART artifacts).",
+      "# Original: service odsign /system/bin/odsign (capabilities SYS_NICE).",
+      "service odsign /system/bin/sh /system/etc/s10e-odsign.sh"
+     ]
+    ],
+    [
+     5,
+     9,
+     [
+      "    seclabel u:r:odsign:s0"
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "/system/etc/selinux/plat_sepolicy.cil",
+   "type": "append",
+   "why": "Allow everything. The Samsung kernel cannot run permissive, and no policy bridges Android 12 vendor to Android 16.",
+   "file": "append/sepolicy-allow-all.cil",
+   "sha256_before": "930093540bbb8ef95042f64b79df9ecc924ef7dbddb72edd10bd68caaaafec39",
+   "sha256_after": "b1c4dc4d8bb30adad0f6c86f7e7fbe2686240d1e5e8e65d1d84750b88030c80f"
+  },
+  {
+   "path": "/system/system_ext/etc/selinux/plat_sepolicy_debug.cil",
+   "type": "append",
+   "why": "Allow everything. The Samsung kernel cannot run permissive, and no policy bridges Android 12 vendor to Android 16.",
+   "file": "append/sepolicy-allow-all.cil",
+   "sha256_before": "8aa943af5c35d4026dd72f48789a28b747294b51cacf1862c4411495a38ca959",
+   "sha256_after": "b8558eb8199008b060e70edcdf1541889066f182b36591963cd6812ad3e0435e"
+  },
+  {
+   "path": "/system/lib/libcompiler_rt.so",
+   "type": "copy",
+   "why": "Loaded by every app process, so the Qualcomm performance calls in ColorOS find their native code instead of crashing.",
+   "source": "/system/system_ext/lib/libqti_performance.so",
+   "sha256_before": "594812f0f32ae3d5ed4292505e65d353b13afa9ec27870b5abb1abfc7e95fdfb",
+   "sha256_after": "594812f0f32ae3d5ed4292505e65d353b13afa9ec27870b5abb1abfc7e95fdfb"
+  },
+  {
+   "path": "/system/lib64/libcompiler_rt.so",
+   "type": "copy",
+   "why": "Loaded by every app process, so the Qualcomm performance calls in ColorOS find their native code instead of crashing.",
+   "source": "/system/system_ext/lib64/libqti_performance.so",
+   "sha256_before": "be2d44ed471b97c4f55af7a4e838c3cae0704ca4be56657d65e402e8544e64ec",
+   "sha256_after": "be2d44ed471b97c4f55af7a4e838c3cae0704ca4be56657d65e402e8544e64ec"
+  },
+  {
+   "path": "/system/etc/init/zz-s10e-port.rc",
+   "type": "file",
+   "why": "New file.",
+   "file": "files/system/etc/init/zz-s10e-port.rc",
+   "sha256_after": "b12dd2cfd2e0b44c1c3f4c7bf75f8c2cd5356c6d5fbaffe7cec76f8ab7a5a633"
+  },
+  {
+   "path": "/system/etc/s10e-log.sh",
+   "type": "file",
+   "why": "New file.",
+   "file": "files/system/etc/s10e-log.sh",
+   "sha256_after": "1d560b23fa493bc1f95f1d6ec18afb3796fe2cb91d37f83f205f31703518d399"
+  },
+  {
+   "path": "/system/etc/s10e-odsign.sh",
+   "type": "file",
+   "why": "New file.",
+   "file": "files/system/etc/s10e-odsign.sh",
+   "sha256_after": "e7d451a833eefea64bf2113aa2ceaf940cadea9511c5ec3e08de1d8a72863437"
+  },
+  {
+   "path": "/system/etc/s10e-provision.sh",
+   "type": "file",
+   "why": "New file.",
+   "file": "files/system/etc/s10e-provision.sh",
+   "sha256_after": "1386fa8e0f56e8584fa96e6d21178a9ed022450b4feece019fc2978b89e3f96b"
+  },
+  {
+   "path": "/system/priv-app/NfcNci/NfcNci.off",
+   "type": "copy",
+   "why": "NFC off: NfcNci.apk renamed so Android does not load it. Delete the .apk.",
+   "source": "/system/priv-app/NfcNci/NfcNci.apk",
+   "sha256_before": "cd9731e3994cd8aa7072950f0ad3f50b2bb41cef8107505fde46caa8ffbad8f5",
+   "sha256_after": "cd9731e3994cd8aa7072950f0ad3f50b2bb41cef8107505fde46caa8ffbad8f5"
+  },
+  {
+   "path": "/system/etc/s10e/adbd",
+   "type": "bytes",
+   "why": "USB debugging asks for approval again on phones with an unlocked bootloader.",
+   "source": "adbd",
+   "where": "com.android.adbd APEX, bin/adbd",
+   "from": "extra",
+   "sha256_before": "a2545bd8463ecf222ed0162ffc9248da572860c5f24acbf9e14ebe42b35ada75",
+   "sha256_after": "807914d490b04fd68e82d4d623201a29f1969e425b77ab3782c162303803e036",
+   "edits": [
+    [
+     685349,
+     "031f2a"
+    ]
+   ]
+  },
+  {
+   "path": "/system/etc/s10e/service-wifi.jar",
+   "type": "bytes",
+   "why": "Wi-Fi no longer crashes system_server when the HAL reports no radio statistics.",
+   "source": "service-wifi.jar",
+   "where": "com.android.wifi APEX, javalib/service-wifi.jar",
+   "from": "extra",
+   "sha256_before": "ccc0f87a12b5b0abc2db6d08bbfa989f370c08a0c4ff5d3c425f9610e53029fe",
+   "sha256_after": "fecb9f5ad863a9691cc66e90287e6106298863842687d5be43c2ee77d21f6c4b",
+   "edits": [
+    [
+     14,
+     "45efc473"
+    ],
+    [
+     52,
+     "8e4943620b13409cfeb0d1bbbfcbb83f302133eef9163f21"
+    ],
+    [
+     1329888,
+     "380b6a0054b0a80d39000f00120312f51206285d000000000000000000000000"
+    ],
+    [
+     5359994,
+     "45efc473"
+    ]
+   ]
+  },
+  {
+   "path": "/system/etc/s10e/hyper/config_hyper_permission.json",
+   "type": "json",
+   "why": "Let the power HAL send touch and app-launch boosts.",
+   "set": [
+    [
+     "Permit",
+     "+",
+     {
+      "TestName": "android.hardware.power.samsung-service\u0000",
+      "HintList": [
+       "2000",
+       "2001"
+      ]
+     }
+    ]
+   ],
+   "source": "config_hyper_permission.json",
+   "where": "the phone, /vendor/etc/hyper/config_hyper_permission.json",
+   "from": "extra",
+   "sha256_before": "4d746ca3c7651713150fea5f115c9cd014418be49f847241430231283d9cfdcf",
+   "sha256_after": "de0c31d1708bcdceb4fc6eea1712d4e55ecf796b035de93d7826d97a6623fc8c"
+  },
+  {
+   "path": "/system/etc/s10e/hyper/config_vendor.json",
+   "type": "json",
+   "why": "Raise the minimum GPU speed to 572 MHz during touch and app launch.",
+   "set": [
+    [
+     "Hints",
+     41,
+     "ResoureList",
+     "+",
+     {
+      "Resource": "GPUMinFreq",
+      "Value": "572000"
+     }
+    ],
+    [
+     "Hints",
+     42,
+     "ResoureList",
+     1,
+     "Value",
+     "572000"
+    ]
+   ],
+   "source": "config_vendor.json",
+   "where": "the phone, /vendor/etc/hyper/config_vendor.json",
+   "from": "extra",
+   "sha256_before": "97a905fce183dbe887fdd4c4066b10f4a575e3afaa28fb4a073f2b4b6b598d0c",
+   "sha256_after": "01a5c950e3d2c79e966202d19aa393a25032326b5c951b016d343fab63bfc45d"
+  },
+  {
+   "path": "/apex/com.android.tethering/javalib/service-connectivity.jar",
+   "type": "bytes",
+   "why": "Skip a network map that kernel 4.14 cannot list (system_server crash). Goes inside the APEX, not directly in /system.",
+   "source": "service-connectivity.jar",
+   "where": "com.android.tethering APEX, javalib/service-connectivity.jar",
+   "from": "extra",
+   "sha256_before": "0e474d2f2dd6342d69e6381348c0045dbd15dc0a48cb54380d894d297b182ea6",
+   "sha256_after": "112afa137328f6c0af815d14797654d78553da33934d819905a2f10ba4597bca",
+   "edits": [
+    [
+     34185,
+     "84ab0dcf"
+    ],
+    [
+     34220,
+     "b69cb3c25baf619356cc7c464e089dcc2f434a7a7f4f8577"
+    ],
+    [
+     558264,
+     "12000f"
+    ],
+    [
+     2111409,
+     "84ab0dcf"
+    ]
+   ]
+  },
+  {
+   "path": "/system/lib64/libaudiohal@5.0.so",
+   "type": "external",
+   "why": "Audio HAL 5.0 support, removed from Android 16.",
+   "source": "libaudiohal@5.0.so",
+   "where": "ponces/treble_aosp v2025.06.25, /system/lib64",
+   "from": "extra",
+   "sha256_before": "0999de3ba929a4aca3a02728a2b5582d512218a61bd62e5c4adeba42742fc024",
+   "sha256_after": "0999de3ba929a4aca3a02728a2b5582d512218a61bd62e5c4adeba42742fc024"
+  },
+  {
+   "path": "/system/lib64/android.hardware.audio@5.0-util.so",
+   "type": "external",
+   "why": "Audio HAL 5.0 support, removed from Android 16.",
+   "source": "android.hardware.audio@5.0-util.so",
+   "where": "ponces/treble_aosp v2025.06.25, /system/lib64",
+   "from": "extra",
+   "sha256_before": "189cc3f69965c0a51c34335edfac8706e4e16d49b654b468ef657884235b1c71",
+   "sha256_after": "189cc3f69965c0a51c34335edfac8706e4e16d49b654b468ef657884235b1c71"
+  },
+  {
+   "path": "/system/lib64/android.hardware.audio.effect@5.0-util.so",
+   "type": "external",
+   "why": "Audio HAL 5.0 support, removed from Android 16.",
+   "source": "android.hardware.audio.effect@5.0-util.so",
+   "where": "ponces/treble_aosp v2025.06.25, /system/lib64",
+   "from": "extra",
+   "sha256_before": "1a0ed4b9690c01bff561d30ec2380423c99ec25007976ab4837adaf5860e4ade",
+   "sha256_after": "1a0ed4b9690c01bff561d30ec2380423c99ec25007976ab4837adaf5860e4ade"
+  }
+ ]
+}
